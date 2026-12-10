@@ -53,7 +53,7 @@ class ImagesApiClient
      * @throws CloudflareSignedUrlNotSupportedForCustomIds
      * @return DetailsResponse
      */
-    public function upload($file, string $filename = '', bool $requiredSignedUrl = false, array $metadata = [], string $customId = null): DetailsResponse
+    public function upload($file, string $filename = '', bool $requiredSignedUrl = false, array $metadata = [], ?string $customId = null): DetailsResponse
     {
         if ($file instanceof UploadedFile) {
             $path = $file->getRealPath();
@@ -119,7 +119,7 @@ class ImagesApiClient
      * @throws CloudflareSignedUrlNotSupportedForCustomIds
      * @return DetailsResponse
      */
-    public function clone(string $imageId, string $customId = null, array $metadata = [], bool $requireSignedUrl = false): DetailsResponse
+    public function clone(string $imageId, ?string $customId = null, array $metadata = [], bool $requireSignedUrl = false): DetailsResponse
     {
         $response = $this->httpClient->get("v1/{$imageId}/blob");
 
