@@ -48,7 +48,7 @@ class ImagesApiClientFake extends ImagesApiClient
      * @throws CloudflareSignedUrlNotSupportedForCustomIds
      * @return DetailsResponse
      */
-    public function upload($file, string $filename = '', bool $requiredSignedUrl = false, array $metadata = [], string $customId = null): DetailsResponse
+    public function upload($file, string $filename = '', bool $requiredSignedUrl = false, array $metadata = [], ?string $customId = null): DetailsResponse
     {
         if ($customId && $requiredSignedUrl) {
             throw new CloudflareSignedUrlNotSupportedForCustomIds();
@@ -106,7 +106,7 @@ class ImagesApiClientFake extends ImagesApiClient
      * @throws CloudflareSignedUrlNotSupportedForCustomIds
      * @return DetailsResponse
      */
-    public function clone(string $imageId, string $customId = null, array $metadata = [], bool $requireSignedUrl = false): DetailsResponse
+    public function clone(string $imageId, ?string $customId = null, array $metadata = [], bool $requireSignedUrl = false): DetailsResponse
     {
         if ($customId && $requireSignedUrl) {
             throw new CloudflareSignedUrlNotSupportedForCustomIds();
@@ -138,7 +138,7 @@ class ImagesApiClientFake extends ImagesApiClient
      *
      * @return array
      */
-    private function testImageData(string $filename = null, bool $requireSignedURLs = false, array $metadata = []): array
+    private function testImageData(?string $filename = null, bool $requireSignedURLs = false, array $metadata = []): array
     {
         $id = Str::random(64);
 
